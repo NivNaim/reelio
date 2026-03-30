@@ -12,6 +12,9 @@ interface ReviewDao {
     @Query("SELECT * FROM reviews ORDER BY timestamp DESC")
     fun getAllReviews(): Flow<List<Review>>
 
+    @Query("SELECT * FROM reviews ORDER BY timestamp DESC")
+    suspend fun getAllReviewsOnce(): List<Review>
+
     @Query("SELECT * FROM reviews WHERE userId = :userId ORDER BY timestamp DESC")
     fun getReviewsByUser(userId: String): Flow<List<Review>>
 

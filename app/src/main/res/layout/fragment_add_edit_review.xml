@@ -3,13 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/background">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?actionBarSize"
-        app:title="ביקורת חדשה"
+        app:title="New Review"
         app:navigationIcon="@drawable/ic_back" />
 
     <ScrollView
@@ -28,22 +29,38 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="12dp"
-                app:cardBackgroundColor="?colorPrimaryContainer">
-
-                <TextView
-                    android:id="@+id/tv_movie_info"
+                app:cardBackgroundColor="@color/primary_light"
+                app:cardElevation="0dp">
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="14dp"
-                    android:textStyle="bold"
-                    android:textSize="16sp" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="14dp">
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_movie"
+                        app:tint="@color/primary"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="movie" />
+                    <TextView
+                        android:id="@+id/tv_movie_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:textColor="@color/primary" />
+                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="דירוג"
+                android:text="Your Rating"
                 android:textStyle="bold"
+                android:textSize="14sp"
+                android:textColor="@color/on_surface"
                 android:layout_marginBottom="8dp" />
 
             <RatingBar
@@ -60,24 +77,32 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:hint="טקסט ביקורת">
+                android:hint="Write your review...">
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_review_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textMultiLine"
-                    android:minLines="3"
+                    android:minLines="4"
                     android:gravity="top|start" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <ImageView
-                android:id="@+id/iv_selected_image"
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:scaleType="centerCrop"
-                android:visibility="gone"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:contentDescription="selected image" />
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="1dp"
+                app:strokeColor="#E0E0E0">
+                <ImageView
+                    android:id="@+id/iv_selected_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"
+                    android:contentDescription="selected image" />
+            </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:id="@+id/layout_upload"
@@ -91,7 +116,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="גלריה"
+                    android:text="Gallery"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     app:icon="@drawable/ic_image"
                     android:layout_marginEnd="8dp" />
@@ -101,7 +126,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="מצלמה"
+                    android:text="Camera"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     app:icon="@drawable/ic_camera" />
             </LinearLayout>
@@ -109,8 +134,8 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_save"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:text="פרסם ביקורת"
+                android:layout_height="52dp"
+                android:text="Post Review"
                 android:textSize="16sp" />
 
             <ProgressBar

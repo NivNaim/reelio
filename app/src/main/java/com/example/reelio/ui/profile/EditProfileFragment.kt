@@ -75,7 +75,7 @@ class EditProfileFragment : Fragment() {
                 }
                 is ProfileViewModel.UpdateState.Success -> {
                     binding.progressBar.visibility = View.GONE
-                    Toast.makeText(requireContext(), "הפרופיל עודכן!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Profile updated!", Toast.LENGTH_SHORT).show()
                     viewModel.clearUpdateState()
                     findNavController().popBackStack()
                 }

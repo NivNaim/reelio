@@ -24,7 +24,7 @@ class MyReviewsViewModel : ViewModel() {
                 reviewRepository.deleteReview(review)
                 _deleteState.value = DeleteState.Success
             } catch (e: Exception) {
-                _deleteState.value = DeleteState.Error(e.message ?: "שגיאה במחיקה")
+                _deleteState.value = DeleteState.Error(e.message ?: "Failed to delete review")
             }
         }
     }

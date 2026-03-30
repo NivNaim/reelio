@@ -6,28 +6,29 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
     app:cardCornerRadius="16dp"
-    app:cardElevation="2dp">
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/surface">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="10dp">
+            android:layout_marginBottom="12dp">
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                app:cardCornerRadius="20dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                app:cardCornerRadius="22dp"
                 app:strokeWidth="0dp"
                 app:cardElevation="0dp"
-                app:cardBackgroundColor="#E8F0FE">
+                app:cardBackgroundColor="@color/primary_light">
                 <ImageView
                     android:id="@+id/iv_avatar"
                     android:layout_width="match_parent"
@@ -42,20 +43,30 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:layout_marginStart="10dp">
+                android:layout_marginStart="12dp">
                 <TextView
                     android:id="@+id/tv_user_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textStyle="bold"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:textColor="@color/on_surface" />
                 <TextView
                     android:id="@+id/tv_movie_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="12sp"
-                    android:textColor="?android:textColorSecondary" />
+                    android:textColor="@color/primary" />
             </LinearLayout>
+
+            <RatingBar
+                android:id="@+id/rating_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:stepSize="0.5"
+                android:isIndicator="true"
+                style="@style/Widget.AppCompat.RatingBar.Small" />
         </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
@@ -79,30 +90,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="14sp"
-            android:lineSpacingMultiplier="1.4"
-            android:layout_marginBottom="8dp" />
-
-        <RatingBar
-            android:id="@+id/rating_bar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:numStars="5"
-            android:stepSize="0.5"
-            android:isIndicator="true"
-            style="@style/Widget.AppCompat.RatingBar.Small" />
+            android:lineSpacingMultiplier="1.5"
+            android:textColor="@color/on_surface"
+            android:layout_marginBottom="12dp" />
 
         <LinearLayout
             android:id="@+id/layout_actions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="8dp"
             android:visibility="gone">
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_edit"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
-                android:text="ערוך"
+                android:text="Edit"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:textSize="12sp"
                 android:layout_marginEnd="8dp"
@@ -112,14 +114,14 @@
                 android:id="@+id/btn_delete"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
-                android:text="מחק"
+                android:text="Delete"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:textSize="12sp"
-                android:textColor="@android:color/holo_red_dark"
-                app:strokeColor="@android:color/holo_red_light"
+                android:textColor="@color/error"
+                app:strokeColor="@color/error"
                 app:icon="@drawable/ic_delete"
                 app:iconSize="14dp"
-                app:iconTint="@android:color/holo_red_dark" />
+                app:iconTint="@color/error" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

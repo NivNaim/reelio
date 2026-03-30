@@ -9,7 +9,7 @@
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.example.reelio.ui.auth.LoginFragment"
-        android:label="התחברות"
+        android:label="Login"
         tools:layout="@layout/fragment_login">
         <action
             android:id="@+id/action_loginFragment_to_feedFragment"
@@ -24,7 +24,7 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.example.reelio.ui.auth.RegisterFragment"
-        android:label="הרשמה"
+        android:label="Register"
         tools:layout="@layout/fragment_register">
         <action
             android:id="@+id/action_registerFragment_to_feedFragment"
@@ -51,7 +51,7 @@
     <fragment
         android:id="@+id/myReviewsFragment"
         android:name="com.example.reelio.ui.myreviews.MyReviewsFragment"
-        android:label="הביקורות שלי"
+        android:label="My Reviews"
         tools:layout="@layout/fragment_my_reviews">
         <action
             android:id="@+id/action_myReviewsFragment_to_addEditReviewFragment"
@@ -65,7 +65,7 @@
     <fragment
         android:id="@+id/searchFragment"
         android:name="com.example.reelio.ui.search.SearchFragment"
-        android:label="חיפוש סרטים"
+        android:label="Search Movies"
         tools:layout="@layout/fragment_search">
         <action
             android:id="@+id/action_searchFragment_to_addEditReviewFragment"
@@ -79,7 +79,7 @@
     <fragment
         android:id="@+id/addEditReviewFragment"
         android:name="com.example.reelio.ui.review.AddEditReviewFragment"
-        android:label="ביקורת"
+        android:label="Review"
         tools:layout="@layout/fragment_add_edit_review">
         <argument
             android:name="reviewId"
@@ -103,7 +103,7 @@
     <fragment
         android:id="@+id/movieDetailFragment"
         android:name="com.example.reelio.ui.moviedetail.MovieDetailFragment"
-        android:label="פרטי סרט"
+        android:label="Movie Details"
         tools:layout="@layout/fragment_movie_detail">
         <argument
             android:name="movieId"
@@ -118,7 +118,7 @@
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.example.reelio.ui.profile.ProfileFragment"
-        android:label="פרופיל"
+        android:label="Profile"
         tools:layout="@layout/fragment_profile">
         <action
             android:id="@+id/action_profileFragment_to_editProfileFragment"
@@ -134,7 +134,7 @@
     <fragment
         android:id="@+id/editProfileFragment"
         android:name="com.example.reelio.ui.profile.EditProfileFragment"
-        android:label="עריכת פרופיל"
+        android:label="Edit Profile"
         tools:layout="@layout/fragment_edit_profile" />
 
 </navigation>

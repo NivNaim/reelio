@@ -38,11 +38,11 @@ class AddEditReviewViewModel : ViewModel() {
         imageUri: Uri?
     ) {
         if (reviewText.isBlank()) {
-            _saveState.value = SaveState.Error("יש לכתוב טקסט ביקורת")
+            _saveState.value = SaveState.Error("Please write a review")
             return
         }
         if (rating == 0f) {
-            _saveState.value = SaveState.Error("יש לבחור דירוג")
+            _saveState.value = SaveState.Error("Please select a rating")
             return
         }
 
@@ -57,12 +57,12 @@ class AddEditReviewViewModel : ViewModel() {
                 } else {
                     // Update existing
                     val existing = _existingReview.value
-                        ?: throw Exception("ביקורת לא נמצאה")
+                        ?: throw Exception("Review not found")
                     reviewRepository.updateReview(existing, reviewText, rating, imageUri)
                 }
                 _saveState.value = SaveState.Success
             } catch (e: Exception) {
-                _saveState.value = SaveState.Error(e.message ?: "שגיאה בשמירה")
+                _saveState.value = SaveState.Error(e.message ?: "Failed to save review")
             }
         }
     }

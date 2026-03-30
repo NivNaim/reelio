@@ -60,7 +60,7 @@ class MyReviewsFragment : Fragment() {
         viewModel.deleteState.observe(viewLifecycleOwner) { state ->
             when (state) {
                 is MyReviewsViewModel.DeleteState.Success -> {
-                    Toast.makeText(requireContext(), "הביקורת נמחקה", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Review deleted", Toast.LENGTH_SHORT).show()
                     viewModel.clearDeleteState()
                 }
                 is MyReviewsViewModel.DeleteState.Error -> {
@@ -74,10 +74,10 @@ class MyReviewsFragment : Fragment() {
 
     private fun showDeleteDialog(review: Review) {
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("מחיקת ביקורת")
-            .setMessage("האם אתה בטוח שברצונך למחוק את הביקורת?")
-            .setPositiveButton("מחק") { _, _ -> viewModel.deleteReview(review) }
-            .setNegativeButton("ביטול", null)
+            .setTitle("Delete Review")
+            .setMessage("Are you sure you want to delete this review?")
+            .setPositiveButton("Delete") { _, _ -> viewModel.deleteReview(review) }
+            .setNegativeButton("Cancel", null)
             .show()
     }
 
