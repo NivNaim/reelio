@@ -3,30 +3,34 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/background">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:layout_width="match_parent"
         android:layout_height="?actionBarSize"
-        app:title="חיפוש סרטים — TMDB" />
+        app:title="Search Movies" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp">
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:startIconDrawable="@android:drawable/ic_menu_search"
+            android:hint="Search for a movie...">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_search"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="הקלד שם סרט..."
                 android:imeOptions="actionSearch"
                 android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -35,7 +39,8 @@
             android:id="@+id/btn_search"
             android:layout_width="wrap_content"
             android:layout_height="56dp"
-            android:text="חפש" />
+            android:text="Search"
+            android:paddingHorizontal="20dp" />
     </LinearLayout>
 
     <ProgressBar
@@ -45,15 +50,30 @@
         android:layout_gravity="center"
         android:visibility="gone" />
 
-    <TextView
+    <LinearLayout
         android:id="@+id/tv_empty"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="לא נמצאו תוצאות"
-        android:textColor="?android:textColorSecondary"
-        android:layout_marginTop="40dp"
-        android:visibility="gone" />
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginTop="60dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@android:drawable/ic_menu_search"
+            android:alpha="0.3"
+            android:layout_marginBottom="12dp"
+            android:contentDescription="no results" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No results found"
+            android:textSize="16sp"
+            android:textColor="@color/text_secondary" />
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
@@ -61,4 +81,5 @@
         android:layout_height="match_parent"
         android:padding="12dp"
         android:clipToPadding="false" />
+
 </LinearLayout>

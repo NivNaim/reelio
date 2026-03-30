@@ -92,13 +92,19 @@ object StorageManager {
 
     suspend fun uploadReviewImage(uri: Uri, reviewId: String): String {
         val ref = storage.reference.child("review_images/$reviewId.jpg")
-        ref.putFile(uri).await()
+        val metadata = com.google.firebase.storage.StorageMetadata.Builder()
+            .setContentType("image/jpeg")
+            .build()
+        ref.putFile(uri, metadata).await()
         return ref.downloadUrl.await().toString()
     }
 
     suspend fun uploadProfileImage(uri: Uri, uid: String): String {
         val ref = storage.reference.child("profile_images/$uid.jpg")
-        ref.putFile(uri).await()
+        val metadata = com.google.firebase.storage.StorageMetadata.Builder()
+            .setContentType("image/jpeg")
+            .build()
+        ref.putFile(uri, metadata).await()
         return ref.downloadUrl.await().toString()
     }
 

@@ -54,7 +54,7 @@ class AddEditReviewFragment : Fragment() {
         val isEditing = args.reviewId.isNotBlank()
 
         binding.tvMovieInfo.text = "${args.movieName} (${args.movieYear})"
-        binding.toolbar.title = if (isEditing) "עריכת ביקורת" else "ביקורת חדשה"
+        binding.toolbar.title = if (isEditing) "Edit Review" else "New Review"
 
         binding.toolbar.setNavigationOnClickListener {
             findNavController().popBackStack()
@@ -113,7 +113,7 @@ class AddEditReviewFragment : Fragment() {
                 }
                 is AddEditReviewViewModel.SaveState.Success -> {
                     binding.progressBar.visibility = View.GONE
-                    Toast.makeText(requireContext(), "הביקורת נשמרה!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Review saved!", Toast.LENGTH_SHORT).show()
                     findNavController().popBackStack()
                 }
                 is AddEditReviewViewModel.SaveState.Error -> {

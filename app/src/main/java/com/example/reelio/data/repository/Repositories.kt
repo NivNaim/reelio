@@ -26,8 +26,11 @@ class ReviewRepository {
     // Refresh reviews from Firestore and update cache
     suspend fun refreshAllReviews() = withContext(Dispatchers.IO) {
         val remoteReviews = FirestoreManager.getAllReviews()
-        reviewDao.clearAll()
+        // Upsert without clearing first — avoids the list flashing empty
         reviewDao.insertReviews(remoteReviews)
+        val remoteIds = remoteReviews.map { it.id }.toSet()
+        reviewDao.getAllReviewsOnce().filter { it.id !in remoteIds }
+            .forEach { reviewDao.deleteReviewById(it.id) }
     }
 
     // Create a new review

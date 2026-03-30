@@ -3,24 +3,42 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:background="@color/background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="32dp"
-        android:gravity="center_horizontal">
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Account"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/on_surface"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Join Reelio and start reviewing"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="24dp" />
 
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="90dp"
-            android:layout_height="90dp"
-            android:layout_marginTop="16dp"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
             android:layout_marginBottom="8dp"
-            app:cardCornerRadius="45dp"
-            app:strokeWidth="0dp"
-            app:cardElevation="2dp">
-
+            app:cardCornerRadius="48dp"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/primary"
+            app:cardElevation="4dp">
             <ImageView
                 android:id="@+id/iv_profile_photo"
                 android:layout_width="match_parent"
@@ -33,17 +51,17 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="הוסף תמונת פרופיל"
-            android:textColor="?colorPrimary"
-            android:textSize="14sp"
-            android:layout_marginBottom="24dp" />
+            android:text="Add profile photo"
+            android:textColor="@color/primary"
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:hint="שם מלא">
+            android:hint="Full name">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_name"
                 android:layout_width="match_parent"
@@ -56,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            android:hint="אימייל">
+            android:hint="Email">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_email"
                 android:layout_width="match_parent"
@@ -71,7 +89,7 @@
             android:layout_marginBottom="12dp"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:passwordToggleEnabled="true"
-            android:hint="סיסמה">
+            android:hint="Password">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_password"
                 android:layout_width="match_parent"
@@ -82,10 +100,10 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="28dp"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:passwordToggleEnabled="true"
-            android:hint="אימות סיסמה">
+            android:hint="Confirm password">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_confirm_password"
                 android:layout_width="match_parent"
@@ -96,15 +114,15 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_register"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="הירשם"
+            android:layout_height="52dp"
+            android:text="Create Account"
             android:textSize="16sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_go_to_login"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:text="כבר יש לך חשבון? התחבר"
+            android:text="Already have an account? Sign in"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_marginTop="8dp" />
 

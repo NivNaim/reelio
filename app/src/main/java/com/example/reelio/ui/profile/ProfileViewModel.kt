@@ -33,7 +33,7 @@ class ProfileViewModel : ViewModel() {
 
     fun updateProfile(name: String, photoUri: Uri?) {
         if (name.isBlank()) {
-            _updateState.value = UpdateState.Error("יש להזין שם")
+            _updateState.value = UpdateState.Error("Please enter a name")
             return
         }
         _updateState.value = UpdateState.Loading
@@ -42,7 +42,7 @@ class ProfileViewModel : ViewModel() {
                 userRepository.updateProfile(name, photoUri)
                 _updateState.value = UpdateState.Success
             } catch (e: Exception) {
-                _updateState.value = UpdateState.Error(e.message ?: "שגיאה בעדכון")
+                _updateState.value = UpdateState.Error(e.message ?: "Failed to update profile")
             }
         }
     }

@@ -20,7 +20,7 @@ class AuthViewModel : ViewModel() {
 
     fun login(email: String, password: String) {
         if (email.isBlank() || password.isBlank()) {
-            _authState.value = AuthState.Error("יש למלא את כל השדות")
+            _authState.value = AuthState.Error("Please fill in all fields")
             return
         }
         _authState.value = AuthState.Loading
@@ -29,22 +29,22 @@ class AuthViewModel : ViewModel() {
                 val profile = userRepository.login(email, password)
                 _authState.value = AuthState.Success(profile)
             } catch (e: Exception) {
-                _authState.value = AuthState.Error(e.message ?: "שגיאה בהתחברות")
+                _authState.value = AuthState.Error(e.message ?: "Login failed")
             }
         }
     }
 
     fun register(name: String, email: String, password: String, confirmPassword: String, photoUri: Uri?) {
         if (name.isBlank() || email.isBlank() || password.isBlank()) {
-            _authState.value = AuthState.Error("יש למלא את כל השדות")
+            _authState.value = AuthState.Error("Please fill in all fields")
             return
         }
         if (password != confirmPassword) {
-            _authState.value = AuthState.Error("הסיסמאות אינן תואמות")
+            _authState.value = AuthState.Error("Passwords do not match")
             return
         }
         if (password.length < 6) {
-            _authState.value = AuthState.Error("הסיסמה חייבת להכיל לפחות 6 תווים")
+            _authState.value = AuthState.Error("Password must be at least 6 characters")
             return
         }
         _authState.value = AuthState.Loading
@@ -53,7 +53,7 @@ class AuthViewModel : ViewModel() {
                 val profile = userRepository.register(name, email, password, photoUri)
                 _authState.value = AuthState.Success(profile)
             } catch (e: Exception) {
-                _authState.value = AuthState.Error(e.message ?: "שגיאה ברישום")
+                _authState.value = AuthState.Error(e.message ?: "Registration failed")
             }
         }
     }
