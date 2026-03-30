@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/feedFragment"
+        android:icon="@drawable/ic_home"
+        android:title="Feed" />
+    <item
+        android:id="@+id/myReviewsFragment"
+        android:icon="@drawable/ic_my_reviews"
+        android:title="שלי" />
+    <item
+        android:id="@+id/searchFragment"
+        android:icon="@drawable/ic_search"
+        android:title="חיפוש" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_person"
+        android:title="פרופיל" />
+</menu>

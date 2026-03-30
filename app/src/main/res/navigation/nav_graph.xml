@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Auth -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.reelio.ui.auth.LoginFragment"
+        android:label="התחברות"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_feedFragment"
+            app:destination="@id/feedFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.reelio.ui.auth.RegisterFragment"
+        android:label="הרשמה"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_feedFragment"
+            app:destination="@id/feedFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Feed (main) -->
+    <fragment
+        android:id="@+id/feedFragment"
+        android:name="com.example.reelio.ui.feed.FeedFragment"
+        android:label="Feed"
+        tools:layout="@layout/fragment_feed">
+        <action
+            android:id="@+id/action_feedFragment_to_searchFragment"
+            app:destination="@id/searchFragment" />
+        <action
+            android:id="@+id/action_feedFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+    </fragment>
+
+    <!-- My Reviews -->
+    <fragment
+        android:id="@+id/myReviewsFragment"
+        android:name="com.example.reelio.ui.myreviews.MyReviewsFragment"
+        android:label="הביקורות שלי"
+        tools:layout="@layout/fragment_my_reviews">
+        <action
+            android:id="@+id/action_myReviewsFragment_to_addEditReviewFragment"
+            app:destination="@id/addEditReviewFragment" />
+        <action
+            android:id="@+id/action_myReviewsFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+    </fragment>
+
+    <!-- Search -->
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.example.reelio.ui.search.SearchFragment"
+        android:label="חיפוש סרטים"
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_searchFragment_to_addEditReviewFragment"
+            app:destination="@id/addEditReviewFragment" />
+        <action
+            android:id="@+id/action_searchFragment_to_movieDetailFragment"
+            app:destination="@id/movieDetailFragment" />
+    </fragment>
+
+    <!-- Add/Edit Review -->
+    <fragment
+        android:id="@+id/addEditReviewFragment"
+        android:name="com.example.reelio.ui.review.AddEditReviewFragment"
+        android:label="ביקורת"
+        tools:layout="@layout/fragment_add_edit_review">
+        <argument
+            android:name="reviewId"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="movieId"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="movieName"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="movieYear"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
+
+    <!-- Movie Detail -->
+    <fragment
+        android:id="@+id/movieDetailFragment"
+        android:name="com.example.reelio.ui.moviedetail.MovieDetailFragment"
+        android:label="פרטי סרט"
+        tools:layout="@layout/fragment_movie_detail">
+        <argument
+            android:name="movieId"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <action
+            android:id="@+id/action_movieDetailFragment_to_addEditReviewFragment"
+            app:destination="@id/addEditReviewFragment" />
+    </fragment>
+
+    <!-- Profile -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.reelio.ui.profile.ProfileFragment"
+        android:label="פרופיל"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_editProfileFragment"
+            app:destination="@id/editProfileFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Edit Profile -->
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.example.reelio.ui.profile.EditProfileFragment"
+        android:label="עריכת פרופיל"
+        tools:layout="@layout/fragment_edit_profile" />
+
+</navigation>
